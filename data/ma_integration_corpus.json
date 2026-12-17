@@ -1,0 +1,1280 @@
+{
+  "schema_version": "1.0",
+  "deal_name": "Helios-Vanguard Healthcare & Payments Acquisition",
+  "assets": [
+    {
+      "asset_id": "acq-ephi-claims-db",
+      "org": "acquirer",
+      "name": "Acquirer Claims ePHI DB",
+      "zone": "ephi_enclave",
+      "regulated_scopes": [
+        "ePHI"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": true,
+      "privileged_tier": 1,
+      "legacy_auth_enabled": false,
+      "criticality": "critical",
+      "baseline_risk_score": 22.0
+    },
+    {
+      "asset_id": "acq-ephi-ehr-api",
+      "org": "acquirer",
+      "name": "Acquirer EHR Ingestion API",
+      "zone": "ephi_enclave",
+      "regulated_scopes": [
+        "ePHI"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": true,
+      "privileged_tier": 1,
+      "legacy_auth_enabled": false,
+      "criticality": "critical",
+      "baseline_risk_score": 24.0
+    },
+    {
+      "asset_id": "acq-ephi-warehouse",
+      "org": "acquirer",
+      "name": "Acquirer Clinical Warehouse",
+      "zone": "ephi_enclave",
+      "regulated_scopes": [
+        "ePHI"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": true,
+      "privileged_tier": 1,
+      "legacy_auth_enabled": false,
+      "criticality": "critical",
+      "baseline_risk_score": 21.0
+    },
+    {
+      "asset_id": "acq-ephi-backup-vault",
+      "org": "acquirer",
+      "name": "Acquirer ePHI Backup Vault",
+      "zone": "ephi_enclave",
+      "regulated_scopes": [
+        "ePHI"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": true,
+      "privileged_tier": 1,
+      "legacy_auth_enabled": false,
+      "criticality": "high",
+      "baseline_risk_score": 18.0
+    },
+    {
+      "asset_id": "acq-cde-ledger",
+      "org": "acquirer",
+      "name": "Acquirer Payment CDE Ledger",
+      "zone": "cde_enclave",
+      "regulated_scopes": [
+        "CDE"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": true,
+      "privileged_tier": 1,
+      "legacy_auth_enabled": false,
+      "criticality": "critical",
+      "baseline_risk_score": 20.0
+    },
+    {
+      "asset_id": "acq-cde-token-vault",
+      "org": "acquirer",
+      "name": "Acquirer Card Token Vault",
+      "zone": "cde_enclave",
+      "regulated_scopes": [
+        "CDE"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": true,
+      "privileged_tier": 1,
+      "legacy_auth_enabled": false,
+      "criticality": "critical",
+      "baseline_risk_score": 19.0
+    },
+    {
+      "asset_id": "acq-cde-settlement-svc",
+      "org": "acquirer",
+      "name": "Acquirer Settlement Service",
+      "zone": "cde_enclave",
+      "regulated_scopes": [
+        "CDE"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": true,
+      "privileged_tier": 1,
+      "legacy_auth_enabled": false,
+      "criticality": "high",
+      "baseline_risk_score": 22.0
+    },
+    {
+      "asset_id": "acq-cde-hsm-proxy",
+      "org": "acquirer",
+      "name": "Acquirer CDE HSM Proxy",
+      "zone": "cde_enclave",
+      "regulated_scopes": [
+        "CDE"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": true,
+      "privileged_tier": 0,
+      "legacy_auth_enabled": false,
+      "criticality": "critical",
+      "baseline_risk_score": 17.0
+    },
+    {
+      "asset_id": "acq-ad-forest-root",
+      "org": "acquirer",
+      "name": "Acquirer AD Forest Root",
+      "zone": "corp_ad",
+      "regulated_scopes": [
+        "NONE"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": true,
+      "privileged_tier": 0,
+      "legacy_auth_enabled": false,
+      "criticality": "critical",
+      "baseline_risk_score": 18.0
+    },
+    {
+      "asset_id": "acq-iam-broker",
+      "org": "acquirer",
+      "name": "Acquirer Enterprise IAM Broker",
+      "zone": "iam_core",
+      "regulated_scopes": [
+        "PII"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": true,
+      "privileged_tier": 0,
+      "legacy_auth_enabled": false,
+      "criticality": "critical",
+      "baseline_risk_score": 19.0
+    },
+    {
+      "asset_id": "acq-pam-vault",
+      "org": "acquirer",
+      "name": "Acquirer Privileged Access Vault",
+      "zone": "iam_core",
+      "regulated_scopes": [
+        "NONE"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": true,
+      "privileged_tier": 0,
+      "legacy_auth_enabled": false,
+      "criticality": "critical",
+      "baseline_risk_score": 16.0
+    },
+    {
+      "asset_id": "acq-pki-root-ca",
+      "org": "acquirer",
+      "name": "Acquirer Offline/Online PKI CA",
+      "zone": "iam_core",
+      "regulated_scopes": [
+        "NONE"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": true,
+      "privileged_tier": 0,
+      "legacy_auth_enabled": false,
+      "criticality": "critical",
+      "baseline_risk_score": 15.0
+    },
+    {
+      "asset_id": "acq-corp-app-hub",
+      "org": "acquirer",
+      "name": "Acquirer Corporate App Hub",
+      "zone": "app_tier",
+      "regulated_scopes": [
+        "PII"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": true,
+      "privileged_tier": 1,
+      "legacy_auth_enabled": false,
+      "criticality": "high",
+      "baseline_risk_score": 26.0
+    },
+    {
+      "asset_id": "acq-hr-workday-sync",
+      "org": "acquirer",
+      "name": "Acquirer HR Workday Sync",
+      "zone": "app_tier",
+      "regulated_scopes": [
+        "PII"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": true,
+      "privileged_tier": 2,
+      "legacy_auth_enabled": false,
+      "criticality": "medium",
+      "baseline_risk_score": 24.0
+    },
+    {
+      "asset_id": "acq-erp-finance",
+      "org": "acquirer",
+      "name": "Acquirer ERP Finance Core",
+      "zone": "data_tier",
+      "regulated_scopes": [
+        "SOX"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": true,
+      "privileged_tier": 1,
+      "legacy_auth_enabled": false,
+      "criticality": "high",
+      "baseline_risk_score": 23.0
+    },
+    {
+      "asset_id": "acq-bi-analytics",
+      "org": "acquirer",
+      "name": "Acquirer Executive BI Cluster",
+      "zone": "data_tier",
+      "regulated_scopes": [
+        "PII"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": true,
+      "privileged_tier": 2,
+      "legacy_auth_enabled": false,
+      "criticality": "medium",
+      "baseline_risk_score": 25.0
+    },
+    {
+      "asset_id": "acq-dev-staging-k8s",
+      "org": "acquirer",
+      "name": "Acquirer Dev/Staging K8s",
+      "zone": "app_tier",
+      "regulated_scopes": [
+        "NONE"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": true,
+      "privileged_tier": 2,
+      "legacy_auth_enabled": false,
+      "criticality": "medium",
+      "baseline_risk_score": 30.0
+    },
+    {
+      "asset_id": "acq-partner-extranet",
+      "org": "acquirer",
+      "name": "Acquirer Partner Extranet",
+      "zone": "app_tier",
+      "regulated_scopes": [
+        "PII"
+      ],
+      "internet_facing": true,
+      "mfa_enforced": true,
+      "privileged_tier": 2,
+      "legacy_auth_enabled": false,
+      "criticality": "medium",
+      "baseline_risk_score": 29.0
+    },
+    {
+      "asset_id": "acq-siem-collector",
+      "org": "acquirer",
+      "name": "Acquirer Central SIEM Collector",
+      "zone": "siem_ops",
+      "regulated_scopes": [
+        "NONE"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": true,
+      "privileged_tier": 1,
+      "legacy_auth_enabled": false,
+      "criticality": "high",
+      "baseline_risk_score": 18.0
+    },
+    {
+      "asset_id": "acq-soc-lake",
+      "org": "acquirer",
+      "name": "Acquirer SOC Security Data Lake",
+      "zone": "siem_ops",
+      "regulated_scopes": [
+        "NONE"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": true,
+      "privileged_tier": 1,
+      "legacy_auth_enabled": false,
+      "criticality": "high",
+      "baseline_risk_score": 19.0
+    },
+    {
+      "asset_id": "acq-audit-vault",
+      "org": "acquirer",
+      "name": "Acquirer Immutable Audit Vault",
+      "zone": "siem_ops",
+      "regulated_scopes": [
+        "SOX"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": true,
+      "privileged_tier": 1,
+      "legacy_auth_enabled": false,
+      "criticality": "medium",
+      "baseline_risk_score": 16.0
+    },
+    {
+      "asset_id": "acq-secops-dashboard",
+      "org": "acquirer",
+      "name": "Acquirer SecOps Dashboard",
+      "zone": "siem_ops",
+      "regulated_scopes": [
+        "NONE"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": true,
+      "privileged_tier": 2,
+      "legacy_auth_enabled": false,
+      "criticality": "medium",
+      "baseline_risk_score": 20.0
+    },
+    {
+      "asset_id": "acq-web-waf-edge",
+      "org": "acquirer",
+      "name": "Acquirer Public WAF Edge",
+      "zone": "dmz",
+      "regulated_scopes": [
+        "NONE"
+      ],
+      "internet_facing": true,
+      "mfa_enforced": true,
+      "privileged_tier": 2,
+      "legacy_auth_enabled": false,
+      "criticality": "high",
+      "baseline_risk_score": 27.0
+    },
+    {
+      "asset_id": "acq-vpn-concentrator",
+      "org": "acquirer",
+      "name": "Acquirer MFA VPN Gateway",
+      "zone": "dmz",
+      "regulated_scopes": [
+        "NONE"
+      ],
+      "internet_facing": true,
+      "mfa_enforced": true,
+      "privileged_tier": 2,
+      "legacy_auth_enabled": false,
+      "criticality": "high",
+      "baseline_risk_score": 25.0
+    },
+    {
+      "asset_id": "tgt-ephi-clinic-db",
+      "org": "target",
+      "name": "Target Clinic ePHI Database",
+      "zone": "ephi_enclave",
+      "regulated_scopes": [
+        "ePHI"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": true,
+      "privileged_tier": 1,
+      "legacy_auth_enabled": false,
+      "criticality": "critical",
+      "baseline_risk_score": 28.0
+    },
+    {
+      "asset_id": "tgt-ephi-intake-svc",
+      "org": "target",
+      "name": "Target Patient Intake Service",
+      "zone": "ephi_enclave",
+      "regulated_scopes": [
+        "ePHI"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": true,
+      "privileged_tier": 1,
+      "legacy_auth_enabled": false,
+      "criticality": "high",
+      "baseline_risk_score": 29.0
+    },
+    {
+      "asset_id": "tgt-cde-pos-gateway",
+      "org": "target",
+      "name": "Target POS Payment Gateway",
+      "zone": "cde_enclave",
+      "regulated_scopes": [
+        "CDE"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": true,
+      "privileged_tier": 1,
+      "legacy_auth_enabled": false,
+      "criticality": "critical",
+      "baseline_risk_score": 27.0
+    },
+    {
+      "asset_id": "tgt-cde-billing-core",
+      "org": "target",
+      "name": "Target Card Billing Core",
+      "zone": "cde_enclave",
+      "regulated_scopes": [
+        "CDE"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": true,
+      "privileged_tier": 1,
+      "legacy_auth_enabled": false,
+      "criticality": "high",
+      "baseline_risk_score": 26.0
+    },
+    {
+      "asset_id": "tgt-ad-legacy",
+      "org": "target",
+      "name": "Target Legacy AD Forest",
+      "zone": "corp_ad",
+      "regulated_scopes": [
+        "NONE"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": false,
+      "privileged_tier": 0,
+      "legacy_auth_enabled": true,
+      "criticality": "high",
+      "baseline_risk_score": 38.0
+    },
+    {
+      "asset_id": "tgt-ldap-directory",
+      "org": "target",
+      "name": "Target OpenLDAP Directory",
+      "zone": "corp_ad",
+      "regulated_scopes": [
+        "PII"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": false,
+      "privileged_tier": 1,
+      "legacy_auth_enabled": true,
+      "criticality": "medium",
+      "baseline_risk_score": 34.0
+    },
+    {
+      "asset_id": "tgt-sso-idp",
+      "org": "target",
+      "name": "Target Legacy SSO IdP",
+      "zone": "iam_core",
+      "regulated_scopes": [
+        "PII"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": false,
+      "privileged_tier": 0,
+      "legacy_auth_enabled": true,
+      "criticality": "high",
+      "baseline_risk_score": 36.0
+    },
+    {
+      "asset_id": "tgt-service-acct-mgr",
+      "org": "target",
+      "name": "Target Service Account Manager",
+      "zone": "iam_core",
+      "regulated_scopes": [
+        "NONE"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": false,
+      "privileged_tier": 1,
+      "legacy_auth_enabled": true,
+      "criticality": "high",
+      "baseline_risk_score": 35.0
+    },
+    {
+      "asset_id": "tgt-analytics-vpc",
+      "org": "target",
+      "name": "Target Shared Analytics VPC",
+      "zone": "data_tier",
+      "regulated_scopes": [
+        "PII"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": false,
+      "privileged_tier": 2,
+      "legacy_auth_enabled": false,
+      "criticality": "medium",
+      "baseline_risk_score": 32.0
+    },
+    {
+      "asset_id": "tgt-bi-reporting",
+      "org": "target",
+      "name": "Target Regional BI Reporting",
+      "zone": "data_tier",
+      "regulated_scopes": [
+        "PII"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": false,
+      "privileged_tier": 2,
+      "legacy_auth_enabled": false,
+      "criticality": "medium",
+      "baseline_risk_score": 31.0
+    },
+    {
+      "asset_id": "tgt-ml-feature-store",
+      "org": "target",
+      "name": "Target ML Feature Store",
+      "zone": "data_tier",
+      "regulated_scopes": [
+        "PII"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": false,
+      "privileged_tier": 2,
+      "legacy_auth_enabled": false,
+      "criticality": "medium",
+      "baseline_risk_score": 30.0
+    },
+    {
+      "asset_id": "tgt-billing-api",
+      "org": "target",
+      "name": "Target Billing Integration API",
+      "zone": "app_tier",
+      "regulated_scopes": [
+        "PII"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": false,
+      "privileged_tier": 2,
+      "legacy_auth_enabled": false,
+      "criticality": "high",
+      "baseline_risk_score": 33.0
+    },
+    {
+      "asset_id": "tgt-partner-gateway",
+      "org": "target",
+      "name": "Target Partner API Gateway",
+      "zone": "app_tier",
+      "regulated_scopes": [
+        "PII"
+      ],
+      "internet_facing": true,
+      "mfa_enforced": false,
+      "privileged_tier": 2,
+      "legacy_auth_enabled": false,
+      "criticality": "medium",
+      "baseline_risk_score": 36.0
+    },
+    {
+      "asset_id": "tgt-crm-sync",
+      "org": "target",
+      "name": "Target CRM Sync Worker",
+      "zone": "app_tier",
+      "regulated_scopes": [
+        "PII"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": true,
+      "privileged_tier": 2,
+      "legacy_auth_enabled": false,
+      "criticality": "medium",
+      "baseline_risk_score": 26.0
+    },
+    {
+      "asset_id": "tgt-erp-ledger",
+      "org": "target",
+      "name": "Target Subsidiary ERP Ledger",
+      "zone": "data_tier",
+      "regulated_scopes": [
+        "SOX"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": true,
+      "privileged_tier": 2,
+      "legacy_auth_enabled": false,
+      "criticality": "medium",
+      "baseline_risk_score": 25.0
+    },
+    {
+      "asset_id": "tgt-dev-sandbox",
+      "org": "target",
+      "name": "Target Engineering Dev Sandbox",
+      "zone": "app_tier",
+      "regulated_scopes": [
+        "NONE"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": false,
+      "privileged_tier": 2,
+      "legacy_auth_enabled": true,
+      "criticality": "low",
+      "baseline_risk_score": 37.0
+    },
+    {
+      "asset_id": "tgt-file-share-nas",
+      "org": "target",
+      "name": "Target Legacy SMB File NAS",
+      "zone": "data_tier",
+      "regulated_scopes": [
+        "PII"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": false,
+      "privileged_tier": 2,
+      "legacy_auth_enabled": true,
+      "criticality": "medium",
+      "baseline_risk_score": 35.0
+    },
+    {
+      "asset_id": "tgt-log-relay",
+      "org": "target",
+      "name": "Target Syslog Forwarding Relay",
+      "zone": "siem_ops",
+      "regulated_scopes": [
+        "NONE"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": true,
+      "privileged_tier": 2,
+      "legacy_auth_enabled": false,
+      "criticality": "medium",
+      "baseline_risk_score": 21.0
+    },
+    {
+      "asset_id": "tgt-metrics-prom",
+      "org": "target",
+      "name": "Target Prometheus Metrics Node",
+      "zone": "siem_ops",
+      "regulated_scopes": [
+        "NONE"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": true,
+      "privileged_tier": 2,
+      "legacy_auth_enabled": false,
+      "criticality": "low",
+      "baseline_risk_score": 20.0
+    },
+    {
+      "asset_id": "tgt-backup-catalog",
+      "org": "target",
+      "name": "Target Backup Metadata Catalog",
+      "zone": "siem_ops",
+      "regulated_scopes": [
+        "NONE"
+      ],
+      "internet_facing": false,
+      "mfa_enforced": true,
+      "privileged_tier": 2,
+      "legacy_auth_enabled": false,
+      "criticality": "medium",
+      "baseline_risk_score": 22.0
+    },
+    {
+      "asset_id": "tgt-helpdesk-portal",
+      "org": "target",
+      "name": "Target External Helpdesk Portal",
+      "zone": "dmz",
+      "regulated_scopes": [
+        "PII"
+      ],
+      "internet_facing": true,
+      "mfa_enforced": false,
+      "privileged_tier": 2,
+      "legacy_auth_enabled": true,
+      "criticality": "medium",
+      "baseline_risk_score": 39.0
+    },
+    {
+      "asset_id": "tgt-vendor-dmz",
+      "org": "target",
+      "name": "Target Vendor SFTP/DMZ Jump",
+      "zone": "dmz",
+      "regulated_scopes": [
+        "NONE"
+      ],
+      "internet_facing": true,
+      "mfa_enforced": false,
+      "privileged_tier": 2,
+      "legacy_auth_enabled": true,
+      "criticality": "medium",
+      "baseline_risk_score": 38.0
+    },
+    {
+      "asset_id": "tgt-public-docs",
+      "org": "target",
+      "name": "Target Public Marketing Docs",
+      "zone": "dmz",
+      "regulated_scopes": [
+        "NONE"
+      ],
+      "internet_facing": true,
+      "mfa_enforced": true,
+      "privileged_tier": 2,
+      "legacy_auth_enabled": false,
+      "criticality": "low",
+      "baseline_risk_score": 18.0
+    },
+    {
+      "asset_id": "tgt-remote-vpn",
+      "org": "target",
+      "name": "Target Legacy IPSec VPN",
+      "zone": "dmz",
+      "regulated_scopes": [
+        "NONE"
+      ],
+      "internet_facing": true,
+      "mfa_enforced": false,
+      "privileged_tier": 2,
+      "legacy_auth_enabled": true,
+      "criticality": "high",
+      "baseline_risk_score": 40.0
+    }
+  ],
+  "links": [
+    {
+      "link_id": "lnk-base-01",
+      "source_id": "acq-ephi-ehr-api",
+      "target_id": "acq-ephi-claims-db",
+      "phase": "baseline",
+      "link_type": "api_write",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": true,
+      "segmentation_enforced": true,
+      "description": "Internal Acquirer ePHI API to claims DB"
+    },
+    {
+      "link_id": "lnk-base-02",
+      "source_id": "acq-ephi-claims-db",
+      "target_id": "acq-ephi-warehouse",
+      "phase": "baseline",
+      "link_type": "db_replication",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": true,
+      "segmentation_enforced": true,
+      "description": "Internal Acquirer ePHI warehouse replication"
+    },
+    {
+      "link_id": "lnk-base-03",
+      "source_id": "acq-ephi-warehouse",
+      "target_id": "acq-ephi-backup-vault",
+      "phase": "baseline",
+      "link_type": "db_replication",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": true,
+      "segmentation_enforced": true,
+      "description": "Internal Acquirer ePHI encrypted backup"
+    },
+    {
+      "link_id": "lnk-base-04",
+      "source_id": "acq-cde-settlement-svc",
+      "target_id": "acq-cde-ledger",
+      "phase": "baseline",
+      "link_type": "api_write",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": true,
+      "segmentation_enforced": true,
+      "description": "Internal Acquirer CDE settlement posting"
+    },
+    {
+      "link_id": "lnk-base-05",
+      "source_id": "acq-cde-ledger",
+      "target_id": "acq-cde-token-vault",
+      "phase": "baseline",
+      "link_type": "api_write",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": true,
+      "segmentation_enforced": true,
+      "description": "Internal Acquirer CDE tokenization"
+    },
+    {
+      "link_id": "lnk-base-06",
+      "source_id": "acq-corp-app-hub",
+      "target_id": "acq-bi-analytics",
+      "phase": "baseline",
+      "link_type": "db_replication",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": true,
+      "segmentation_enforced": true,
+      "description": "Internal Acquirer corporate BI feed"
+    },
+    {
+      "link_id": "lnk-base-07",
+      "source_id": "acq-corp-app-hub",
+      "target_id": "acq-erp-finance",
+      "phase": "baseline",
+      "link_type": "api_write",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": true,
+      "segmentation_enforced": true,
+      "description": "Internal Acquirer ERP finance sync"
+    },
+    {
+      "link_id": "lnk-base-08",
+      "source_id": "acq-siem-collector",
+      "target_id": "acq-soc-lake",
+      "phase": "baseline",
+      "link_type": "log_forwarding",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": true,
+      "segmentation_enforced": true,
+      "description": "Internal Acquirer SIEM collector to SOC lake"
+    },
+    {
+      "link_id": "lnk-base-09",
+      "source_id": "tgt-ephi-intake-svc",
+      "target_id": "tgt-ephi-clinic-db",
+      "phase": "baseline",
+      "link_type": "api_write",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": true,
+      "segmentation_enforced": true,
+      "description": "Internal Target ePHI intake to clinic DB"
+    },
+    {
+      "link_id": "lnk-base-10",
+      "source_id": "tgt-cde-pos-gateway",
+      "target_id": "tgt-cde-billing-core",
+      "phase": "baseline",
+      "link_type": "api_write",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": true,
+      "segmentation_enforced": true,
+      "description": "Internal Target CDE POS to billing core"
+    },
+    {
+      "link_id": "lnk-base-11",
+      "source_id": "tgt-analytics-vpc",
+      "target_id": "tgt-bi-reporting",
+      "phase": "baseline",
+      "link_type": "db_replication",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": false,
+      "segmentation_enforced": true,
+      "description": "Internal Target analytics to BI reporting"
+    },
+    {
+      "link_id": "lnk-base-12",
+      "source_id": "tgt-bi-reporting",
+      "target_id": "tgt-ml-feature-store",
+      "phase": "baseline",
+      "link_type": "db_replication",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": false,
+      "segmentation_enforced": true,
+      "description": "Internal Target BI to ML feature store"
+    },
+    {
+      "link_id": "lnk-base-13",
+      "source_id": "tgt-billing-api",
+      "target_id": "tgt-crm-sync",
+      "phase": "baseline",
+      "link_type": "api_write",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": false,
+      "segmentation_enforced": true,
+      "description": "Internal Target billing API to CRM sync"
+    },
+    {
+      "link_id": "lnk-base-14",
+      "source_id": "tgt-billing-api",
+      "target_id": "tgt-erp-ledger",
+      "phase": "baseline",
+      "link_type": "api_write",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": false,
+      "segmentation_enforced": true,
+      "description": "Internal Target billing API to ERP ledger"
+    },
+    {
+      "link_id": "lnk-base-15",
+      "source_id": "tgt-partner-gateway",
+      "target_id": "tgt-billing-api",
+      "phase": "baseline",
+      "link_type": "api_write",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": false,
+      "segmentation_enforced": true,
+      "description": "Internal Target partner gateway to billing API"
+    },
+    {
+      "link_id": "lnk-base-16",
+      "source_id": "tgt-helpdesk-portal",
+      "target_id": "tgt-ldap-directory",
+      "phase": "baseline",
+      "link_type": "sso_federation",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": false,
+      "segmentation_enforced": true,
+      "description": "Internal Target helpdesk lookup to OpenLDAP"
+    },
+    {
+      "link_id": "lnk-d1-01",
+      "source_id": "tgt-ad-legacy",
+      "target_id": "acq-ad-forest-root",
+      "phase": "day_1",
+      "link_type": "ad_forest_trust",
+      "direction": "bidirectional",
+      "authenticated": true,
+      "mfa_gated": false,
+      "segmentation_enforced": false,
+      "description": "Day-1 bidirectional AD forest trust for email and workstation migration"
+    },
+    {
+      "link_id": "lnk-d1-02",
+      "source_id": "tgt-helpdesk-portal",
+      "target_id": "acq-iam-broker",
+      "phase": "day_1",
+      "link_type": "sso_federation",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": false,
+      "segmentation_enforced": false,
+      "description": "Day-1 SSO federation from Target helpdesk to Acquirer IAM broker"
+    },
+    {
+      "link_id": "lnk-d1-03",
+      "source_id": "tgt-sso-idp",
+      "target_id": "acq-iam-broker",
+      "phase": "day_1",
+      "link_type": "sso_federation",
+      "direction": "bidirectional",
+      "authenticated": true,
+      "mfa_gated": false,
+      "segmentation_enforced": false,
+      "description": "Day-1 cross-org IdP federation bridge without MFA enforcement"
+    },
+    {
+      "link_id": "lnk-d1-04",
+      "source_id": "tgt-remote-vpn",
+      "target_id": "tgt-ad-legacy",
+      "phase": "day_1",
+      "link_type": "api_write",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": false,
+      "segmentation_enforced": false,
+      "description": "Day-1 VPN directory sync into legacy Target AD"
+    },
+    {
+      "link_id": "lnk-d1-05",
+      "source_id": "acq-iam-broker",
+      "target_id": "acq-pam-vault",
+      "phase": "day_1",
+      "link_type": "sso_federation",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": true,
+      "segmentation_enforced": true,
+      "description": "Day-1 IAM broker delegated elevation into Acquirer PAM vault"
+    },
+    {
+      "link_id": "lnk-d1-06",
+      "source_id": "tgt-ephi-clinic-db",
+      "target_id": "acq-siem-collector",
+      "phase": "day_1",
+      "link_type": "log_forwarding",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": true,
+      "segmentation_enforced": true,
+      "description": "Day-1 read-only syslog forwarding from Target ePHI DB to central SIEM"
+    },
+    {
+      "link_id": "lnk-d1-07",
+      "source_id": "tgt-cde-pos-gateway",
+      "target_id": "acq-siem-collector",
+      "phase": "day_1",
+      "link_type": "log_forwarding",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": true,
+      "segmentation_enforced": true,
+      "description": "Day-1 read-only syslog forwarding from Target POS gateway to central SIEM"
+    },
+    {
+      "link_id": "lnk-d1-08",
+      "source_id": "acq-ephi-claims-db",
+      "target_id": "acq-audit-vault",
+      "phase": "day_1",
+      "link_type": "telemetry_readonly",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": true,
+      "segmentation_enforced": true,
+      "description": "Day-1 read-only audit metadata export from ePHI claims DB"
+    },
+    {
+      "link_id": "lnk-d1-09",
+      "source_id": "acq-cde-ledger",
+      "target_id": "acq-audit-vault",
+      "phase": "day_1",
+      "link_type": "telemetry_readonly",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": true,
+      "segmentation_enforced": true,
+      "description": "Day-1 read-only audit metadata export from CDE ledger"
+    },
+    {
+      "link_id": "lnk-d1-10",
+      "source_id": "tgt-log-relay",
+      "target_id": "acq-secops-dashboard",
+      "phase": "day_1",
+      "link_type": "telemetry_readonly",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": true,
+      "segmentation_enforced": true,
+      "description": "Day-1 read-only telemetry relay to Acquirer SecOps dashboard"
+    },
+    {
+      "link_id": "lnk-d30-01",
+      "source_id": "acq-ephi-claims-db",
+      "target_id": "tgt-analytics-vpc",
+      "phase": "day_30",
+      "link_type": "vpc_peering",
+      "direction": "bidirectional",
+      "authenticated": true,
+      "mfa_gated": false,
+      "segmentation_enforced": false,
+      "description": "Day-30 unsegmented VPC peering for combined claims analytics"
+    },
+    {
+      "link_id": "lnk-d30-02",
+      "source_id": "acq-cde-ledger",
+      "target_id": "tgt-billing-api",
+      "phase": "day_30",
+      "link_type": "api_write",
+      "direction": "bidirectional",
+      "authenticated": true,
+      "mfa_gated": false,
+      "segmentation_enforced": false,
+      "description": "Day-30 unified payment reconciliation API write bridge"
+    },
+    {
+      "link_id": "lnk-d30-03",
+      "source_id": "tgt-ephi-intake-svc",
+      "target_id": "acq-corp-app-hub",
+      "phase": "day_30",
+      "link_type": "api_write",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": false,
+      "segmentation_enforced": false,
+      "description": "Day-30 Target patient intake sync into Acquirer corporate app hub"
+    },
+    {
+      "link_id": "lnk-d30-04",
+      "source_id": "tgt-service-acct-mgr",
+      "target_id": "acq-pam-vault",
+      "phase": "day_30",
+      "link_type": "api_write",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": false,
+      "segmentation_enforced": false,
+      "description": "Day-30 service-account migration bridge to Acquirer PAM vault"
+    },
+    {
+      "link_id": "lnk-d30-05",
+      "source_id": "tgt-dev-sandbox",
+      "target_id": "tgt-analytics-vpc",
+      "phase": "day_30",
+      "link_type": "vpc_peering",
+      "direction": "bidirectional",
+      "authenticated": true,
+      "mfa_gated": false,
+      "segmentation_enforced": false,
+      "description": "Day-30 unsegmented peering between Target sandbox and analytics VPC"
+    },
+    {
+      "link_id": "lnk-d30-06",
+      "source_id": "acq-ephi-ehr-api",
+      "target_id": "acq-siem-collector",
+      "phase": "day_30",
+      "link_type": "log_forwarding",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": true,
+      "segmentation_enforced": true,
+      "description": "Day-30 read-only EHR API access logs to central SIEM"
+    },
+    {
+      "link_id": "lnk-d30-07",
+      "source_id": "tgt-ephi-intake-svc",
+      "target_id": "tgt-log-relay",
+      "phase": "day_30",
+      "link_type": "log_forwarding",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": true,
+      "segmentation_enforced": true,
+      "description": "Day-30 read-only intake logs to Target syslog relay"
+    },
+    {
+      "link_id": "lnk-d30-08",
+      "source_id": "tgt-cde-billing-core",
+      "target_id": "tgt-metrics-prom",
+      "phase": "day_30",
+      "link_type": "telemetry_readonly",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": true,
+      "segmentation_enforced": true,
+      "description": "Day-30 read-only Prometheus latency metrics from billing core"
+    },
+    {
+      "link_id": "lnk-d30-09",
+      "source_id": "acq-cde-token-vault",
+      "target_id": "tgt-backup-catalog",
+      "phase": "day_30",
+      "link_type": "telemetry_readonly",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": true,
+      "segmentation_enforced": true,
+      "description": "Day-30 read-only backup job health telemetry to catalog"
+    },
+    {
+      "link_id": "lnk-d30-10",
+      "source_id": "tgt-crm-sync",
+      "target_id": "acq-hr-workday-sync",
+      "phase": "day_30",
+      "link_type": "api_write",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": true,
+      "segmentation_enforced": true,
+      "description": "Day-30 segmented CRM to HR directory sync"
+    },
+    {
+      "link_id": "lnk-d90-01",
+      "source_id": "acq-ephi-warehouse",
+      "target_id": "tgt-file-share-nas",
+      "phase": "day_90",
+      "link_type": "db_replication",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": false,
+      "segmentation_enforced": false,
+      "description": "Day-90 clinical warehouse CSV dump to Target legacy SMB NAS"
+    },
+    {
+      "link_id": "lnk-d90-02",
+      "source_id": "tgt-vendor-dmz",
+      "target_id": "acq-corp-app-hub",
+      "phase": "day_90",
+      "link_type": "vpc_peering",
+      "direction": "bidirectional",
+      "authenticated": true,
+      "mfa_gated": false,
+      "segmentation_enforced": false,
+      "description": "Day-90 unsegmented peering from Target vendor DMZ to Acquirer app hub"
+    },
+    {
+      "link_id": "lnk-d90-03",
+      "source_id": "acq-corp-app-hub",
+      "target_id": "acq-dev-staging-k8s",
+      "phase": "day_90",
+      "link_type": "vpc_peering",
+      "direction": "bidirectional",
+      "authenticated": true,
+      "mfa_gated": false,
+      "segmentation_enforced": false,
+      "description": "Day-90 unsegmented peering from corporate app hub to dev staging K8s"
+    },
+    {
+      "link_id": "lnk-d90-04",
+      "source_id": "tgt-cde-billing-core",
+      "target_id": "acq-erp-finance",
+      "phase": "day_90",
+      "link_type": "db_replication",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": false,
+      "segmentation_enforced": false,
+      "description": "Day-90 unsegmented replication from Target CDE billing to Acquirer ERP"
+    },
+    {
+      "link_id": "lnk-d90-05",
+      "source_id": "acq-ad-forest-root",
+      "target_id": "acq-pki-root-ca",
+      "phase": "day_90",
+      "link_type": "ad_forest_trust",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": true,
+      "segmentation_enforced": true,
+      "description": "Day-90 AD forest root certificate auto-enrollment into PKI CA"
+    },
+    {
+      "link_id": "lnk-d90-06",
+      "source_id": "acq-pam-vault",
+      "target_id": "acq-cde-hsm-proxy",
+      "phase": "day_90",
+      "link_type": "api_write",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": true,
+      "segmentation_enforced": true,
+      "description": "Day-90 PAM vault break-glass key rotation into CDE HSM proxy"
+    },
+    {
+      "link_id": "lnk-d90-07",
+      "source_id": "tgt-ldap-directory",
+      "target_id": "tgt-ad-legacy",
+      "phase": "day_90",
+      "link_type": "ad_forest_trust",
+      "direction": "bidirectional",
+      "authenticated": true,
+      "mfa_gated": false,
+      "segmentation_enforced": false,
+      "description": "Day-90 legacy OpenLDAP consolidation bridge into Target AD"
+    },
+    {
+      "link_id": "lnk-d90-08",
+      "source_id": "acq-partner-extranet",
+      "target_id": "acq-corp-app-hub",
+      "phase": "day_90",
+      "link_type": "api_write",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": true,
+      "segmentation_enforced": true,
+      "description": "Day-90 segmented partner extranet sync to corporate app hub"
+    },
+    {
+      "link_id": "lnk-d90-09",
+      "source_id": "acq-web-waf-edge",
+      "target_id": "acq-dev-staging-k8s",
+      "phase": "day_90",
+      "link_type": "api_write",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": true,
+      "segmentation_enforced": true,
+      "description": "Day-90 segmented WAF preview routing to staging K8s"
+    },
+    {
+      "link_id": "lnk-d90-10",
+      "source_id": "tgt-public-docs",
+      "target_id": "tgt-metrics-prom",
+      "phase": "day_90",
+      "link_type": "telemetry_readonly",
+      "direction": "unidirectional",
+      "authenticated": true,
+      "mfa_gated": true,
+      "segmentation_enforced": true,
+      "description": "Day-90 read-only docs pageview metrics to Prometheus"
+    }
+  ]
+}
