@@ -1,0 +1,33 @@
+{
+  "gif": "docs/demo.gif",
+  "mp4": "docs/demo.mp4",
+  "frame_count": 72,
+  "fps": 6,
+  "resolution": "1040x560",
+  "segments": [
+    {
+      "title": "1. Compare standalone DD vs Day-1/30/90 exposure and 4 integration postures",
+      "command": "python3 -m ma_ledger.cli audit --compare",
+      "exit_code": 0,
+      "stdout_lines": 22
+    },
+    {
+      "title": "2. Enforce strict CI gate on Day-90 unsegmented integration (exits 1)",
+      "command": "python3 -m ma_ledger.cli audit --strict",
+      "exit_code": 1,
+      "stdout_lines": 4
+    },
+    {
+      "title": "3. Simulate zero-trust segmentation and MFA gate (exits 0)",
+      "command": "python3 -m ma_ledger.cli audit --zero-trust --strict",
+      "exit_code": 0,
+      "stdout_lines": 1
+    },
+    {
+      "title": "4. Verify offline lint and repository hygiene gates",
+      "command": "python3 tools/check_repo_hygiene.py",
+      "exit_code": 0,
+      "stdout_lines": 1
+    }
+  ]
+}

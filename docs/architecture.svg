@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 520" width="1160" height="520" role="img" aria-label="ma-security-integration-ledger architecture">
+  <rect width="1160" height="520" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <g font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif">
+    <text x="36" y="42" fill="#0f172a" font-size="22" font-weight="800">M&amp;A Security Integration Ledger: End-to-End Pipeline Architecture</text>
+    <text x="36" y="66" fill="#475569" font-size="14">Deterministic offline ingestion, directed-edge transitive graph analysis, SQLite analytical views, and CI policy gating</text>
+  </g>
+
+  <!-- Stage 1: Inputs -->
+  <rect x="36" y="96" width="230" height="170" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+  <rect x="36" y="96" width="230" height="32" rx="10" fill="#0284c7"/>
+  <text x="52" y="117" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="700">1. CORPUS &amp; POLICY INPUTS</text>
+  <g font-family="monospace" font-size="12" fill="#1e293b">
+    <text x="50" y="152">data/ma_integration_corpus.json</text>
+    <text x="50" y="174">- 24 Acquirer + 24 Target assets</text>
+    <text x="50" y="194">- 16 baseline internal links</text>
+    <text x="50" y="214">- 30 Day-1/30/90 links</text>
+    <text x="50" y="242">configs/policy.json</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="266" y1="181" x2="308" y2="181" stroke="#334155" stroke-width="2.2"/>
+  <polygon points="308,175 320,181 308,187" fill="#334155"/>
+
+  <!-- Stage 2: Wire Adapter -->
+  <rect x="320" y="96" width="220" height="170" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="320" y="96" width="220" height="32" rx="10" fill="#7c3aed"/>
+  <text x="336" y="117" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="700">2. STRICT WIRE ADAPTER</text>
+  <g font-family="monospace" font-size="12" fill="#1e293b">
+    <text x="334" y="152">src/ma_ledger/adapter.py</text>
+    <text x="334" y="174">- Reject dangling endpoints</text>
+    <text x="334" y="194">- Reject self-loops &amp; dups</text>
+    <text x="334" y="214">- Enforce enum &amp; bool types</text>
+    <text x="334" y="242" fill="#b91c1c">ValueError -&gt; CLI exit 2</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="540" y1="181" x2="582" y2="181" stroke="#334155" stroke-width="2.2"/>
+  <polygon points="582,175 594,181 582,187" fill="#334155"/>
+
+  <!-- Stage 3: Directed Graph Engine -->
+  <rect x="594" y="96" width="256" height="170" rx="10" fill="#ffffff" stroke="#e11d48" stroke-width="2"/>
+  <rect x="594" y="96" width="256" height="32" rx="10" fill="#e11d48"/>
+  <text x="610" y="117" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="700">3. TRANSITIVE GRAPH ENGINE</text>
+  <g font-family="monospace" font-size="12" fill="#1e293b">
+    <text x="608" y="152">src/ma_ledger/engine.py</text>
+    <text x="608" y="174">- Directed write/peering/AD</text>
+    <text x="608" y="194">- Excludes read-only SIEM FP</text>
+    <text x="608" y="214">- BFS scope bleed (ePHI/CDE)</text>
+    <text x="608" y="234">- PrivEsc &amp; Inet-&gt;CrownJewel</text>
+    <text x="608" y="254">- compare_integration_postures</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="850" y1="181" x2="892" y2="181" stroke="#334155" stroke-width="2.2"/>
+  <polygon points="892,175 904,181 892,187" fill="#334155"/>
+
+  <!-- Stage 4: Outputs & Gates -->
+  <rect x="904" y="96" width="220" height="170" rx="10" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <rect x="904" y="96" width="220" height="32" rx="10" fill="#059669"/>
+  <text x="920" y="117" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="700">4. CLI, SQLITE &amp; CI GATE</text>
+  <g font-family="monospace" font-size="12" fill="#1e293b">
+    <text x="918" y="152">src/ma_ledger/cli.py</text>
+    <text x="918" y="174">- --compare posture tables</text>
+    <text x="918" y="194">- --strict (exit 1 on fail)</text>
+    <text x="918" y="214">- --export-db (3 SQL views)</text>
+    <text x="918" y="234">- --export-json report</text>
+    <text x="918" y="254">- --zero-trust simulation</text>
+  </g>
+
+  <!-- Bottom Row: Evidence & Verification Pipeline -->
+  <rect x="36" y="308" width="526" height="176" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+  <rect x="36" y="308" width="526" height="30" rx="10" fill="#334155"/>
+  <text x="52" y="328" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="700">5. SQLITE ANALYTICAL VIEWS &amp; DETERMINISTIC EXPERIMENTS</text>
+  <g font-family="monospace" font-size="12" fill="#1e293b">
+    <text x="52" y="362">data/ma_ledger_schema.sql + scripts/query_ma_ledger.sql</text>
+    <text x="52" y="384">- v_scope_bleed_by_phase       : ePHI/CDE bleed per phase &amp; org</text>
+    <text x="52" y="404">- v_cross_org_attack_paths     : ranked PrivEsc &amp; Inet-&gt;CJ chains</text>
+    <text x="52" y="424">- v_high_risk_integration_links: chokepoints (top: lnk-d1-01)</text>
+    <text x="52" y="454">experiments/run_all.py -&gt; docs/experiments/exp1..exp4.json</text>
+  </g>
+
+  <rect x="594" y="308" width="530" height="176" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+  <rect x="594" y="308" width="530" height="30" rx="10" fill="#0f766e"/>
+  <text x="610" y="328" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="700">6. OFFLINE VERIFICATION &amp; ANCHORED RECEIPTS (CI MATRIX 3.11-3.13)</text>
+  <g font-family="monospace" font-size="12" fill="#1e293b">
+    <text x="610" y="362">tools/check_repo_hygiene.py : zero em dashes, zero AI trailers</text>
+    <text x="610" y="384">tools/check_lint.py         : AST syntax + &lt;=100 char lines</text>
+    <text x="610" y="404">tools/run_tests.py          : 85 tests, 99.82% AST coverage</text>
+    <text x="610" y="424">tools/check_numbers.py      : verifies 16 anchors in README.md</text>
+    <text x="610" y="454">docs/index.html             : zero-CDN GitHub Pages Explorer</text>
+  </g>
+</svg>

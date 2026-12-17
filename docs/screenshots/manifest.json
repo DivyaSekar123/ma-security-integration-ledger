@@ -1,0 +1,8 @@
+{
+  "screenshot": "docs/screenshots/ma_report_preview.png",
+  "width": 1240,
+  "height": 720,
+  "theme": "light_executive_high_contrast",
+  "contrast_verified": true,
+  "source_metrics": "docs/metrics.json"
+}

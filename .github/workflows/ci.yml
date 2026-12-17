@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install PyYAML for workflow validation
+        run: python -m pip install --upgrade pip pyyaml
+
+      - name: Run repository hygiene gate
+        run: python tools/check_repo_hygiene.py
+
+      - name: Run AST and line-length lint
+        run: python tools/check_lint.py
+
+      - name: Run unit tests and AST line coverage
+        env:
+          PYTHONPATH: src
+        run: python tools/run_tests.py
+
+      - name: Verify committed README numbers against docs/metrics.json
+        run: python tools/check_numbers.py
