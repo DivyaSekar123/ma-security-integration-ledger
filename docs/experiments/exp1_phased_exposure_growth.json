@@ -1,0 +1,69 @@
+{
+  "experiment": "exp1_phased_exposure_growth",
+  "total_assets": 48,
+  "acquirer_assets": 24,
+  "target_assets": 24,
+  "non_enclave_assets": 36,
+  "baseline_links": 16,
+  "proposed_integration_links": 30,
+  "asset_resolution_floor_pct": 2.08,
+  "non_enclave_resolution_floor_pct": 2.78,
+  "phases": [
+    {
+      "phase": "baseline",
+      "total_assets": 48,
+      "active_links": 16,
+      "scope_bleed_assets": 0,
+      "ephi_bleed_count": 0,
+      "cde_bleed_count": 0,
+      "priv_esc_paths": 0,
+      "internet_crown_jewel_paths": 0,
+      "total_transitive_paths": 0,
+      "readonly_telemetry_bleed_assets": 0,
+      "gate_passed": true,
+      "non_enclave_bleed_rate_pct": 0.0
+    },
+    {
+      "phase": "day_1",
+      "total_assets": 48,
+      "active_links": 26,
+      "scope_bleed_assets": 0,
+      "ephi_bleed_count": 0,
+      "cde_bleed_count": 0,
+      "priv_esc_paths": 6,
+      "internet_crown_jewel_paths": 5,
+      "total_transitive_paths": 11,
+      "readonly_telemetry_bleed_assets": 0,
+      "gate_passed": false,
+      "non_enclave_bleed_rate_pct": 0.0
+    },
+    {
+      "phase": "day_30",
+      "total_assets": 48,
+      "active_links": 36,
+      "scope_bleed_assets": 11,
+      "ephi_bleed_count": 7,
+      "cde_bleed_count": 4,
+      "priv_esc_paths": 7,
+      "internet_crown_jewel_paths": 7,
+      "total_transitive_paths": 14,
+      "readonly_telemetry_bleed_assets": 0,
+      "gate_passed": false,
+      "non_enclave_bleed_rate_pct": 30.56
+    },
+    {
+      "phase": "day_90",
+      "total_assets": 48,
+      "active_links": 46,
+      "scope_bleed_assets": 14,
+      "ephi_bleed_count": 10,
+      "cde_bleed_count": 5,
+      "priv_esc_paths": 16,
+      "internet_crown_jewel_paths": 12,
+      "total_transitive_paths": 28,
+      "readonly_telemetry_bleed_assets": 0,
+      "gate_passed": false,
+      "non_enclave_bleed_rate_pct": 38.89
+    }
+  ]
+}

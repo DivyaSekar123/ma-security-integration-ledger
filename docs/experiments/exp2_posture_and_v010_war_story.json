@@ -1,0 +1,64 @@
+{
+  "experiment": "exp2_posture_and_v010_war_story",
+  "siem_ops_asset_pool": 7,
+  "siem_resolution_floor_pct": 14.29,
+  "v010_false_positive_bleed_delta": 17,
+  "v010_false_positive_inet_delta": 3,
+  "v010_siem_fp_assets": 7,
+  "directed_siem_fp_assets": 0,
+  "zero_trust_blocked_links": 14,
+  "postures": [
+    {
+      "posture": "standalone_dd",
+      "phase_cutoff": "baseline",
+      "active_links": 16,
+      "blocked_links": 0,
+      "scope_bleed_assets": 0,
+      "ephi_bleed_count": 0,
+      "cde_bleed_count": 0,
+      "priv_esc_paths": 0,
+      "internet_crown_jewel_paths": 0,
+      "readonly_telemetry_fp_assets": 0,
+      "gate_passed": true
+    },
+    {
+      "posture": "naive_v010_unfiltered",
+      "phase_cutoff": "day_90",
+      "active_links": 46,
+      "blocked_links": 0,
+      "scope_bleed_assets": 31,
+      "ephi_bleed_count": 26,
+      "cde_bleed_count": 21,
+      "priv_esc_paths": 16,
+      "internet_crown_jewel_paths": 15,
+      "readonly_telemetry_fp_assets": 7,
+      "gate_passed": false
+    },
+    {
+      "posture": "directed_day90_unsegmented",
+      "phase_cutoff": "day_90",
+      "active_links": 46,
+      "blocked_links": 0,
+      "scope_bleed_assets": 14,
+      "ephi_bleed_count": 10,
+      "cde_bleed_count": 5,
+      "priv_esc_paths": 16,
+      "internet_crown_jewel_paths": 12,
+      "readonly_telemetry_fp_assets": 0,
+      "gate_passed": false
+    },
+    {
+      "posture": "zero_trust_gated",
+      "phase_cutoff": "day_90",
+      "active_links": 32,
+      "blocked_links": 14,
+      "scope_bleed_assets": 0,
+      "ephi_bleed_count": 0,
+      "cde_bleed_count": 0,
+      "priv_esc_paths": 0,
+      "internet_crown_jewel_paths": 0,
+      "readonly_telemetry_fp_assets": 0,
+      "gate_passed": true
+    }
+  ]
+}

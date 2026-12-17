@@ -1,0 +1,60 @@
+{
+  "experiment": "exp3_hop_depth_sensitivity",
+  "phase_cutoff": "day_90",
+  "hop_sweep": [
+    {
+      "max_hop_depth": 1,
+      "scope_bleed_assets": 5,
+      "ephi_bleed_count": 3,
+      "cde_bleed_count": 2,
+      "priv_esc_paths": 4,
+      "internet_crown_jewel_paths": 2,
+      "total_transitive_paths": 6
+    },
+    {
+      "max_hop_depth": 2,
+      "scope_bleed_assets": 12,
+      "ephi_bleed_count": 9,
+      "cde_bleed_count": 4,
+      "priv_esc_paths": 10,
+      "internet_crown_jewel_paths": 7,
+      "total_transitive_paths": 17
+    },
+    {
+      "max_hop_depth": 3,
+      "scope_bleed_assets": 14,
+      "ephi_bleed_count": 10,
+      "cde_bleed_count": 5,
+      "priv_esc_paths": 15,
+      "internet_crown_jewel_paths": 11,
+      "total_transitive_paths": 26
+    },
+    {
+      "max_hop_depth": 4,
+      "scope_bleed_assets": 14,
+      "ephi_bleed_count": 10,
+      "cde_bleed_count": 5,
+      "priv_esc_paths": 16,
+      "internet_crown_jewel_paths": 12,
+      "total_transitive_paths": 28
+    },
+    {
+      "max_hop_depth": 5,
+      "scope_bleed_assets": 14,
+      "ephi_bleed_count": 10,
+      "cde_bleed_count": 5,
+      "priv_esc_paths": 16,
+      "internet_crown_jewel_paths": 12,
+      "total_transitive_paths": 28
+    },
+    {
+      "max_hop_depth": 6,
+      "scope_bleed_assets": 14,
+      "ephi_bleed_count": 10,
+      "cde_bleed_count": 5,
+      "priv_esc_paths": 16,
+      "internet_crown_jewel_paths": 12,
+      "total_transitive_paths": 28
+    }
+  ]
+}
