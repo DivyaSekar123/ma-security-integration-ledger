@@ -10,13 +10,16 @@ from ma_ledger.models import (
     IntegrationLink,
     PHASE_ORDER,
     PhaseSummary,
+    PostureComparison,
     ScopeBleedFinding,
     TransitivePath,
     VALID_PHASES,
 )
 
 READONLY_LINK_TYPES = frozenset({"telemetry_readonly", "log_forwarding"})
-PRIV_ESC_LINK_TYPES = frozenset({"ad_forest_trust", "sso_federation", "vpc_peering", "api_write"})
+TRAVERSABLE_LINK_TYPES = frozenset(
+    {"vpc_peering", "ad_forest_trust", "sso_federation", "api_write", "db_replication"}
+)
 
 
 def filter_links_by_phase(
@@ -30,15 +33,57 @@ def filter_links_by_phase(
     return tuple(link for link in links if PHASE_ORDER[link.phase] <= cutoff_idx)
 
 
+def is_link_blocked_by_zero_trust(
+    link: IntegrationLink,
+    asset_map: dict[str, Asset],
+    policy: LedgerPolicy,
+) -> bool:
+    """Return True if a proposed integration link violates zero-trust gate controls."""
+    if link.phase == "baseline":
+        return False
+    if link.link_type in READONLY_LINK_TYPES:
+        return False
+    if (
+        policy.block_unsegmented_vpc_peering
+        and link.link_type == "vpc_peering"
+        and not link.segmentation_enforced
+    ):
+        return True
+    if (
+        policy.block_bidirectional_ad_trust
+        and link.link_type == "ad_forest_trust"
+        and link.direction == "bidirectional"
+    ):
+        return True
+    src = asset_map[link.source_id]
+    dst = asset_map[link.target_id]
+    cross_org = src.org != dst.org
+    if (
+        policy.require_mfa_on_cross_org_federation
+        and link.link_type == "sso_federation"
+        and cross_org
+        and not link.mfa_gated
+    ):
+        return True
+    if link.link_type in {"api_write", "db_replication"} and not link.segmentation_enforced:
+        return True
+    return False
+
+
 def build_adjacency(
     links: tuple[IntegrationLink, ...],
+    include_readonly_links: bool = False,
 ) -> dict[str, list[tuple[str, IntegrationLink]]]:
-    """Build adjacency graph for transitive traversal (v0.1.0 initial implementation)."""
+    """Build directed adjacency graph; excludes read-only telemetry/logging by default."""
     graph: dict[str, list[tuple[str, IntegrationLink]]] = {}
     for link in links:
+        if not include_readonly_links and link.link_type in READONLY_LINK_TYPES:
+            continue
         graph.setdefault(link.source_id, []).append((link.target_id, link))
-        # v0.1.0 bug: treats read-only telemetry/logging and bidirectional links uniformly
-        if link.direction == "bidirectional" or link.link_type in READONLY_LINK_TYPES:
+        if link.direction == "bidirectional":
+            graph.setdefault(link.target_id, []).append((link.source_id, link))
+        elif include_readonly_links and link.link_type in READONLY_LINK_TYPES:
+            # Preserved solely to reproduce the v0.1.0 bug in regression tests and posture runs
             graph.setdefault(link.target_id, []).append((link.source_id, link))
     return graph
 
@@ -48,11 +93,18 @@ def find_scope_bleed(
     links: tuple[IntegrationLink, ...],
     phase_cutoff: str,
     policy: LedgerPolicy,
+    include_readonly_links: bool = False,
+    enforce_zero_trust: bool = False,
 ) -> tuple[ScopeBleedFinding, ...]:
     """BFS from regulated ePHI/CDE enclaves to find non-enclave assets inheriting scope bleed."""
     asset_map = {asset.asset_id: asset for asset in assets}
     active_links = filter_links_by_phase(links, phase_cutoff)
-    graph = build_adjacency(active_links)
+    if enforce_zero_trust:
+        active_links = tuple(
+            lnk for lnk in active_links
+            if not is_link_blocked_by_zero_trust(lnk, asset_map, policy)
+        )
+    graph = build_adjacency(active_links, include_readonly_links=include_readonly_links)
     findings: list[ScopeBleedFinding] = []
 
     for scope in policy.regulated_bleed_scopes:
@@ -110,11 +162,18 @@ def find_transitive_attack_paths(
     links: tuple[IntegrationLink, ...],
     phase_cutoff: str,
     policy: LedgerPolicy,
+    include_readonly_links: bool = False,
+    enforce_zero_trust: bool = False,
 ) -> tuple[TransitivePath, ...]:
     """Identify cross-org privilege escalation and internet-to-crown-jewel attack paths."""
     asset_map = {asset.asset_id: asset for asset in assets}
     active_links = filter_links_by_phase(links, phase_cutoff)
-    graph = build_adjacency(active_links)
+    if enforce_zero_trust:
+        active_links = tuple(
+            lnk for lnk in active_links
+            if not is_link_blocked_by_zero_trust(lnk, asset_map, policy)
+        )
+    graph = build_adjacency(active_links, include_readonly_links=include_readonly_links)
     paths: list[TransitivePath] = []
     seen_keys: set[tuple[str, str, str]] = set()
     counter = 1
@@ -236,13 +295,37 @@ def summarize_phase(
     links: tuple[IntegrationLink, ...],
     phase_cutoff: str,
     policy: LedgerPolicy,
+    include_readonly_links: bool = False,
+    enforce_zero_trust: bool = False,
 ) -> tuple[PhaseSummary, tuple[ScopeBleedFinding, ...], tuple[TransitivePath, ...]]:
     """Compute PhaseSummary, scope-bleed findings, and attack paths for one phase cutoff."""
-    active_links = filter_links_by_phase(links, phase_cutoff)
-    bleed = find_scope_bleed(assets, links, phase_cutoff, policy)
-    paths = find_transitive_attack_paths(assets, links, phase_cutoff, policy)
-
     asset_map = {asset.asset_id: asset for asset in assets}
+    active_links = filter_links_by_phase(links, phase_cutoff)
+    effective_links = (
+        tuple(
+            lnk for lnk in active_links
+            if not is_link_blocked_by_zero_trust(lnk, asset_map, policy)
+        )
+        if enforce_zero_trust
+        else active_links
+    )
+    bleed = find_scope_bleed(
+        assets,
+        links,
+        phase_cutoff,
+        policy,
+        include_readonly_links=include_readonly_links,
+        enforce_zero_trust=enforce_zero_trust,
+    )
+    paths = find_transitive_attack_paths(
+        assets,
+        links,
+        phase_cutoff,
+        policy,
+        include_readonly_links=include_readonly_links,
+        enforce_zero_trust=enforce_zero_trust,
+    )
+
     unique_bleed_assets = {item.asset_id for item in bleed}
     ephi_bleed = {item.asset_id for item in bleed if item.bleed_scope == "ePHI"}
     cde_bleed = {item.asset_id for item in bleed if item.bleed_scope == "CDE"}
@@ -260,7 +343,7 @@ def summarize_phase(
     summary = PhaseSummary(
         phase=phase_cutoff,
         total_assets=len(assets),
-        active_links=len(active_links),
+        active_links=len(effective_links),
         scope_bleed_assets=len(unique_bleed_assets),
         ephi_bleed_count=len(ephi_bleed),
         cde_bleed_count=len(cde_bleed),
@@ -273,11 +356,55 @@ def summarize_phase(
     return summary, bleed, paths
 
 
+def compare_integration_postures(
+    assets: tuple[Asset, ...],
+    links: tuple[IntegrationLink, ...],
+    policy: LedgerPolicy,
+) -> tuple[PostureComparison, ...]:
+    """Compare standalone DD, v0.1.0 naive, directed Day-90, and zero-trust gated postures."""
+    total_day90_links = len(filter_links_by_phase(links, "day_90"))
+    configs = (
+        ("standalone_dd", "baseline", False, False),
+        ("naive_v010_unfiltered", "day_90", True, False),
+        ("directed_day90_unsegmented", "day_90", False, False),
+        ("zero_trust_gated", "day_90", False, True),
+    )
+    results: list[PostureComparison] = []
+    for name, phase, inc_ro, enforce_zt in configs:
+        summary, _, _ = summarize_phase(
+            assets,
+            links,
+            phase,
+            policy,
+            include_readonly_links=inc_ro,
+            enforce_zero_trust=enforce_zt,
+        )
+        blocked = (total_day90_links - summary.active_links) if enforce_zt else 0
+        results.append(
+            PostureComparison(
+                posture=name,
+                phase_cutoff=phase,
+                active_links=summary.active_links,
+                blocked_links=blocked,
+                scope_bleed_assets=summary.scope_bleed_assets,
+                ephi_bleed_count=summary.ephi_bleed_count,
+                cde_bleed_count=summary.cde_bleed_count,
+                priv_esc_paths=summary.priv_esc_paths,
+                internet_crown_jewel_paths=summary.internet_crown_jewel_paths,
+                readonly_telemetry_fp_assets=summary.readonly_telemetry_bleed_assets,
+                gate_passed=summary.gate_passed,
+            )
+        )
+    return tuple(results)
+
+
 def run_integration_audit(
     assets: tuple[Asset, ...],
     links: tuple[IntegrationLink, ...],
     policy: LedgerPolicy,
     phase_cutoff: str = "day_90",
+    include_readonly_links: bool = False,
+    enforce_zero_trust: bool = False,
 ) -> AuditReport:
     """Run full phased M&A integration audit up to phase_cutoff."""
     phase_summaries: dict[str, PhaseSummary] = {}
@@ -285,7 +412,14 @@ def run_integration_audit(
     selected_paths: tuple[TransitivePath, ...] = ()
 
     for phase in VALID_PHASES:
-        summary, bleed, paths = summarize_phase(assets, links, phase, policy)
+        summary, bleed, paths = summarize_phase(
+            assets,
+            links,
+            phase,
+            policy,
+            include_readonly_links=include_readonly_links,
+            enforce_zero_trust=enforce_zero_trust,
+        )
         phase_summaries[phase] = summary
         if phase == phase_cutoff:
             selected_bleed = bleed
@@ -309,6 +443,7 @@ def run_integration_audit(
             f"(limit {policy.max_internet_to_crown_jewel_paths})"
         )
 
+    postures = compare_integration_postures(assets, links, policy)
     return AuditReport(
         phase_cutoff=phase_cutoff,
         total_assets=len(assets),
@@ -316,6 +451,7 @@ def run_integration_audit(
         scope_bleed_findings=selected_bleed,
         transitive_paths=selected_paths,
         phase_summaries=phase_summaries,
+        posture_comparisons=postures,
         policy_violations=tuple(violations),
         gate_passed=target_summary.gate_passed,
     )

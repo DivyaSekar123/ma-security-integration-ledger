@@ -103,6 +103,23 @@ class PhaseSummary:
 
 
 @dataclass(frozen=True)
+class PostureComparison:
+    """Side-by-side posture metrics comparing standalone, v0.1.0, directed, and gated models."""
+
+    posture: str
+    phase_cutoff: str
+    active_links: int
+    blocked_links: int
+    scope_bleed_assets: int
+    ephi_bleed_count: int
+    cde_bleed_count: int
+    priv_esc_paths: int
+    internet_crown_jewel_paths: int
+    readonly_telemetry_fp_assets: int
+    gate_passed: bool
+
+
+@dataclass(frozen=True)
 class AuditReport:
     """Complete M&A integration audit result across standalone and phased cutoffs."""
 
@@ -112,5 +129,6 @@ class AuditReport:
     scope_bleed_findings: tuple[ScopeBleedFinding, ...]
     transitive_paths: tuple[TransitivePath, ...]
     phase_summaries: dict[str, PhaseSummary] = field(default_factory=dict)
+    posture_comparisons: tuple[PostureComparison, ...] = ()
     policy_violations: tuple[str, ...] = ()
     gate_passed: bool = True

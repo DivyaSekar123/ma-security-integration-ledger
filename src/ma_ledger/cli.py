@@ -36,6 +36,26 @@ def format_phase_comparison(report: AuditReport) -> str:
             f"{s.readonly_telemetry_bleed_assets:>7} | {gate:<4}"
         )
     lines.append("=" * 84)
+    if report.posture_comparisons:
+        lines.extend([
+            "",
+            "Integration Posture Comparison (Standalone vs v0.1.0 vs Directed vs Zero-Trust)",
+            "=" * 94,
+            (
+                f"{'Posture':<27} | {'Links':>5} | {'Blkd':>4} | {'Bleed':>5} | "
+                f"{'PrivEsc':>7} | {'Inet->CJ':>8} | {'SIEM FP':>7} | {'Gate':<4}"
+            ),
+            "-" * 94,
+        ])
+        for p in report.posture_comparisons:
+            gate = "PASS" if p.gate_passed else "FAIL"
+            lines.append(
+                f"{p.posture:<27} | {p.active_links:>5} | {p.blocked_links:>4} | "
+                f"{p.scope_bleed_assets:>5} | {p.priv_esc_paths:>7} | "
+                f"{p.internet_crown_jewel_paths:>8} | {p.readonly_telemetry_fp_assets:>7} | "
+                f"{gate:<4}"
+            )
+        lines.append("=" * 94)
     return "\n".join(lines)
 
 
@@ -50,6 +70,7 @@ def serialize_report(report: AuditReport) -> dict[str, object]:
         "phase_summaries": {
             phase: asdict(summary) for phase, summary in report.phase_summaries.items()
         },
+        "posture_comparisons": [asdict(item) for item in report.posture_comparisons],
         "scope_bleed_findings": [asdict(item) for item in report.scope_bleed_findings],
         "transitive_paths": [asdict(item) for item in report.transitive_paths],
     }
@@ -84,7 +105,12 @@ def build_parser() -> argparse.ArgumentParser:
     audit.add_argument(
         "--compare",
         action="store_true",
-        help="Print standalone baseline vs Day-1/Day-30/Day-90 comparison table",
+        help="Print standalone baseline vs phased integration and posture comparison tables",
+    )
+    audit.add_argument(
+        "--zero-trust",
+        action="store_true",
+        help="Simulate zero-trust segmentation and MFA gates on proposed integration links",
     )
     audit.add_argument(
         "--strict",
@@ -118,7 +144,13 @@ def main(argv: list[str] | None = None) -> int:
         print(f"INPUT ERROR: {exc}", file=sys.stderr)
         return 2
 
-    report = run_integration_audit(assets, links, policy, phase_cutoff=args.phase)
+    report = run_integration_audit(
+        assets,
+        links,
+        policy,
+        phase_cutoff=args.phase,
+        enforce_zero_trust=args.zero_trust,
+    )
 
     if args.compare:
         print(format_phase_comparison(report))
