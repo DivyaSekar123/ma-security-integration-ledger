@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
+*.sql linguist-detectable=true
+*.html linguist-detectable=true
+*.svg linguist-generated=false
+docs/experiments/*.json linguist-generated=true
+docs/metrics.json linguist-generated=true

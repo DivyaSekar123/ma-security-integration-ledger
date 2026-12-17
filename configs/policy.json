@@ -1,0 +1,11 @@
+{
+  "policy_version": "1.0",
+  "max_scope_bleed_assets": 0,
+  "max_priv_esc_paths": 0,
+  "max_internet_to_crown_jewel_paths": 0,
+  "max_hop_depth": 5,
+  "regulated_bleed_scopes": ["ePHI", "CDE"],
+  "block_unsegmented_vpc_peering": true,
+  "block_bidirectional_ad_trust": true,
+  "require_mfa_on_cross_org_federation": true
+}
